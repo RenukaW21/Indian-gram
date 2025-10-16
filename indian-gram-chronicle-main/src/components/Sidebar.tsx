@@ -32,7 +32,7 @@ const Sidebar = () => {
       <div className="p-6">
         <Link to="/" className="flex items-center gap-2">
           <img src={peacockLogo} alt="Peacock" className="h-10 w-10" />
-          <span className="text-2xl font-semibold text-foreground">Peacock</span>
+          <span className="text-2xl font-semibold text-foreground">Pankh</span>
         </Link>
       </div>
 

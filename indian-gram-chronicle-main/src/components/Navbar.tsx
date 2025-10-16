@@ -20,8 +20,8 @@ const Navbar = () => {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 transition-smooth hover:opacity-80">
-            <img src={peacockLogo} alt="Peacock" className="h-10 w-10" />
-            <span className="text-xl font-bold text-gradient">Peacock</span>
+            <img src={peacockLogo} alt="Pankh" className="h-10 w-10" />
+            <span className="text-xl font-bold text-gradient">Pankh</span>
           </Link>
 
           {/* Search Bar */}
