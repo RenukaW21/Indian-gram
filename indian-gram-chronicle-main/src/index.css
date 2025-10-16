@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Base colors - clean Instagram-like UI */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    
+    /* Primary - Scarlet Red for CTAs */
+    --primary: 9 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - Light gray backgrounds */
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    
+    /* Accent - Instagram Blue */
+    --accent: 214 89% 52%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Destructive remains red */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    
+    --radius: 0.75rem;
+    
+    /* Instagram-inspired gradient colors */
+    --gradient-magenta: 330 75% 56%;
+    --gradient-orange: 18 91% 60%;
+    --gradient-yellow: 38 97% 64%;
+    --gradient-purple: 270 49% 45%;
+    --gradient-saffron: 30 100% 60%;
+    
+    /* Teal accent for links */
+    --link: 171 100% 27%;
+    --link-hover: 171 100% 35%;
+  }
+  
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    
+    --primary: 9 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    
+    --accent: 214 89% 52%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  /* Instagram gradient utility */
+  .gradient-instagram {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-magenta)) 0%,
+      hsl(var(--gradient-orange)) 25%,
+      hsl(var(--gradient-yellow)) 50%,
+      hsl(var(--gradient-saffron)) 75%,
+      hsl(var(--gradient-purple)) 100%
+    );
+  }
+  
+  /* Gradient text */
+  .text-gradient {
+    @apply gradient-instagram bg-clip-text text-transparent;
+  }
+  
+  /* Gradient border */
+  .border-gradient {
+    border: 2px solid transparent;
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+  
+  .border-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-magenta)),
+      hsl(var(--gradient-orange)),
+      hsl(var(--gradient-yellow)),
+      hsl(var(--gradient-purple))
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  
+  /* Smooth transitions */
+  .transition-smooth {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  
+  /* Hover scale effect */
+  .hover-scale {
+    @apply transition-transform duration-200 hover:scale-105;
+  }
+}
